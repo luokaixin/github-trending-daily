@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 趋势项目日报 - 2026-12-14</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f6f8fa; color: #1f2328; line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #6e40c9 0%, #2563eb 100%);
+            color: white; padding: 48px 20px 40px; text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .header h1 a { color: white; text-decoration: none; }
+        .header .meta { font-size: 14px; opacity: 0.9; }
+        .container { max-width: 960px; margin: -20px auto 0; padding: 0 16px 48px; position: relative; }
+        .summary {
+            background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex; gap: 16px; justify-content: space-around; flex-wrap: wrap;
+        }
+        .summary-item { text-align: center; min-width: 100px; }
+        .summary-item .value { font-size: 28px; font-weight: 700; color: #6e40c9; }
+        .summary-item .label { font-size: 12px; color: #848d97; margin-top: 4px; }
+        .card {
+            background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+        .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .rank {
+            font-size: 13px; color: #848d97; font-weight: 700;
+            background: #f6f8fa; border-radius: 8px; min-width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .rank.top3 { background: linear-gradient(135deg, #6e40c9, #2563eb); color: white; }
+        .card-title { font-size: 17px; font-weight: 600; }
+        .card-title a { color: #0969da; text-decoration: none; }
+        .card-title a:hover { text-decoration: underline; }
+        .description { color: #59636e; font-size: 14px; margin-bottom: 8px; padding-left: 40px; }
+        .readme-summary {
+            background: #f6f8fa; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #59636e;
+            border-left: 3px solid #d0d7de; line-height: 1.7;
+        }
+        .readme-summary .label { font-weight: 600; color: #656d76; }
+        .scenarios {
+            background: #fff8e1; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #5d4037;
+            border-left: 3px solid #ffa000; line-height: 1.8;
+        }
+        .scenarios .label { font-weight: 600; color: #e65100; display: block; margin-bottom: 4px; }
+        .scenarios .scenario-item { display: block; padding-left: 8px; }
+        .recommendation {
+            margin: 6px 0 8px 40px; font-size: 13px; color: #1a7f37; font-weight: 500;
+        }
+        .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px 40px; }
+        .topic-badge {
+            background: #ddf4ff; color: #0969da; padding: 2px 10px;
+            border-radius: 20px; font-size: 11px; font-weight: 500;
+        }
+        .card-footer {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            font-size: 12px; color: #59636e; padding-left: 40px;
+        }
+        .lang-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 10px; border-radius: 20px; font-size: 11px;
+            font-weight: 500; background: #f6f8fa;
+        }
+        .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .stat { display: inline-flex; align-items: center; gap: 3px; }
+        .stat-icon { font-size: 13px; }
+        .stars-today { color: #1a7f37; font-weight: 600; }
+        .footer-note { text-align: center; color: #848d97; font-size: 12px; margin-top: 32px; }
+        .footer-note a { color: #0969da; text-decoration: none; }
+        .report-list { list-style: none; }
+        .report-item {
+            background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e9ecef;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .report-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .report-item a { color: #0969da; text-decoration: none; font-size: 16px; font-weight: 600; }
+        .report-item a:hover { text-decoration: underline; }
+        .report-item .date { color: #848d97; font-size: 13px; margin-top: 4px; }
+        @media (max-width: 600px) {
+            .card-footer { gap: 10px; } .summary { gap: 12px; }
+            .summary-item .value { font-size: 22px; }
+            .description, .readme-summary, .scenarios, .recommendation, .topics, .card-footer { padding-left: 0; margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><a href="../index.html">🔥 GitHub 趋势项目日报</a></h1>
+        <div class="meta">2026-12-14 · 共 13 个项目</div>
+    </div>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-item">
+                <div class="value">13</div>
+                <div class="label">趋势项目</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">8</div>
+                <div class="label">编程语言</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">11,322</div>
+                <div class="label">今日新增 Star 总数</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">1</div>
+                <div class="card-title"><a href="https://github.com/twobirdsfly/Hentai-Park">twobirdsfly / Hentai-Park</a></div>
+            </div>
+            <div class="description">
+                跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：简体中文 · 繁體中文 · 日本語 · 한국어 · English · Español · Русский · العربية 18+ 仅限成年人在当地法律允许的范围内使用。内容来自第三方站点；HentaiPark 不托管原站内容。 HentaiPark 最初只为 Android 手机开发。目前唯一推荐日常使用的是 Android 手机版。 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。 Android 手机、Android 平板：均可安装 Android 7.0+ APK，多数设备选 arm64-v8a。平板的大屏布局与交互仍在验证中。
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">简体中文 · 繁體中文 · 日本語 · 한국어 · English · Español · Русский · العربية 18+ 仅限成年人在当地法律允许的范围内使用。内容来自第三方站点；HentaiPark 不托管原站内容。 HentaiPark 最初只为 Android 手机开发。目前唯一推荐日常使用的是 Android 手机版。 只有手机版的界面布局和操作体验经过真机实测与反复微调。Android 平板和其他各端都还处于原型验证阶段。</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日爆发式增长；近期新项目；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 14,435</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +3,388 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,851</span>
+                <span class="stat"><span class="stat-icon">📋</span> 14 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2小时前</span><span class="stat"><span class="stat-icon">📄</span> AGPL-3.0</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">2</div>
+                <div class="card-title"><a href="https://github.com/heygen-com/hyperframes">heygen-com / hyperframes</a></div>
+            </div>
+            <div class="description">
+                Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Quickstart · Showcase · Catalog · Docs ·
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Quickstart · Showcase · Catalog ·</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日爆发式增长；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent-skills</span><span class="topic-badge">ai</span><span class="topic-badge">ai-agents</span><span class="topic-badge">ai-video</span><span class="topic-badge">ai-video-editor</span><span class="topic-badge">animation</span><span class="topic-badge">claude-code</span><span class="topic-badge">ffmpeg</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 103,096</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +2,731 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 9,782</span>
+                <span class="stat"><span class="stat-icon">📋</span> 287 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://hyperframes.studio" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">3</div>
+                <div class="card-title"><a href="https://github.com/mksglu/context-mode">mksglu / context-mode</a></div>
+            </div>
+            <div class="description">
+                Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever. 39K GitHub stars · 1.1M npm downloads (read 2026-12-14, stats.json) · on the Hacker News front page and GitHub Trending: charts and sources The Context Mode plugin is free and local, with its source open on GitHub. Context Mode Gat
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">A free, local plugin for 11 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever. 39K GitHub stars · 1.1M npm downloads (read 2026-12-14, stats.json) · on the Hacker News front page and GitHub Trending: charts and…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日爆发式增长；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">antigravity</span><span class="topic-badge">claude</span><span class="topic-badge">claude-code</span><span class="topic-badge">claude-code-hooks</span><span class="topic-badge">claude-code-plugins</span><span class="topic-badge">claude-code-skill</span><span class="topic-badge">codex</span><span class="topic-badge">codex-cli</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 40,001</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,524 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,832</span>
+                <span class="stat"><span class="stat-icon">📋</span> 28 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://contextmode.ai" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">4</div>
+                <div class="card-title"><a href="https://github.com/abhinavxd/libredesk">abhinavxd / libredesk</a></div>
+            </div>
+            <div class="description">
+                Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：&lt;source media="(prefers-color-scheme: dark)" srcset="https://s3.ap-south-1.amazonaws.com/libredesk.io/libredesk_white.png?v=2" &lt;source
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">SLA management: Set response targets and get notified about conversations at risk of breaching them. CSAT and analytics: Collect customer ratings and track response times, resolution rates, and agent activity. Permissions and SSO: Create roles with per-action permissions and sign in through Google, …</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；今日增长强劲；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ai-agent</span><span class="topic-badge">chat-widget</span><span class="topic-badge">customer-service</span><span class="topic-badge">customer-success</span><span class="topic-badge">customer-support</span><span class="topic-badge">customer-support-automation</span><span class="topic-badge">golang</span><span class="topic-badge">helpcenter</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 4,712</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +773 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 624</span>
+                <span class="stat"><span class="stat-icon">📋</span> 148 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1小时前</span><span class="stat"><span class="stat-icon">📄</span> AGPL-3.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://libredesk.io" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">5</div>
+                <div class="card-title"><a href="https://github.com/NousResearch/hermes-agent">NousResearch / hermes-agent</a></div>
+            </div>
+            <div class="description">
+                The agent that grows with you
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The self-improving AI agent built by Nous Research. It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. R…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai</span><span class="topic-badge">ai-agent</span><span class="topic-badge">ai-agents</span><span class="topic-badge">anthropic</span><span class="topic-badge">chatgpt</span><span class="topic-badge">claude</span><span class="topic-badge">claude-code</span><span class="topic-badge">codex</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 272,061</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +676 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 62,556</span>
+                <span class="stat"><span class="stat-icon">📋</span> 56080 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://hermesagent.com" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">6</div>
+                <div class="card-title"><a href="https://github.com/KeygraphHQ/shannon">KeygraphHQ / shannon</a></div>
+            </div>
+            <div class="description">
+                Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：[!NOTE] Git worktrees, run limits and OpenAI cyber access checks: scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts. It analyzes your source code, identifies attack paths, and executes real exploits to prove vulnerabilities before they reach production. No exploit, no report. This repository is Shannon: the full open-source agent, r
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Why Shannon Exists Why "Shannon"? Not a replacement for human pentesters Shannon in Action Why "Shannon"? Not a replacement for human pentesters Shannon in Action Quick Start Key Capabilities CI/CD Integrations GitHub Actions Editions About Keygraph Community and Support Common Questions Can I self-…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；今日增长强劲</div>
+            <div class="topics"><span class="topic-badge">ai-penetration-testing</span><span class="topic-badge">ai-security</span><span class="topic-badge">api-security</span><span class="topic-badge">appsec</span><span class="topic-badge">ci-cd</span><span class="topic-badge">cybersecurity</span><span class="topic-badge">devsecops</span><span class="topic-badge">ethical-hacking</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 53,851</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +672 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 6,557</span>
+                <span class="stat"><span class="stat-icon">📋</span> 28 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于12天前</span><span class="stat"><span class="stat-icon">📄</span> AGPL-3.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://keygraph.io/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">7</div>
+                <div class="card-title"><a href="https://github.com/AlexsJones/llmfit">AlexsJones / llmfit</a></div>
+            </div>
+            <div class="description">
+                Hundreds of models &amp; providers. One command to find what runs on your hardware.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：English · 日本語 · Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. llmfit inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations. 🖧 New: cluster mode — plan what your GPU cluster serves, before you launch it. Point llmfit at a Kubernetes cluster (llmfit cluster init --kubernetes), a Ray das
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Interactive TUI &amp; Web Dashboard: Choose between a lightweight, zero-dependency terminal interface or a feature-rich web dashboard. REST API Endpoint: Exposes standard HTTP JSON endpoints (/api/v1/system, /api/v1/models) for integration into orchestrators, dashboards, and automated deployment pipelin…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日增长强劲；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">gguf</span><span class="topic-badge">llm</span><span class="topic-badge">localai</span><span class="topic-badge">mlx</span><span class="topic-badge">skill</span><span class="topic-badge">unsloth</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 40,593</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +553 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,857</span>
+                <span class="stat"><span class="stat-icon">📋</span> 78 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">8</div>
+                <div class="card-title"><a href="https://github.com/Alishahryar1/free-claude-code">Alishahryar1 / free-claude-code</a></div>
+            </div>
+            <div class="description">
+                Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Quick Start · Providers · Integrations · API · Phone · Manage Route any supported harness to models from any supported provider. 12 supported harnesses: Claude Code, Codex, Pi, OpenCode, Cline, Hermes, DeepSeek Harness, Grok Build, Muse Code, Aider, Antigravity CLI, or VS Code Chat. Preserved native streaming, tool use, and interleaved thinking for maximum performance.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Up to 90% lower token usage using RTK and Headroom. State-of-the-art reliability features so you can keep coding through provider outages: Automatic retries. Configurable rate limits. State-of-the-art reliability features so you can keep coding through provider outages: Automatic retries. Configurab…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 79,725</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +500 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 12,383</span>
+                <span class="stat"><span class="stat-icon">📋</span> 487 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于9小时前</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">9</div>
+                <div class="card-title"><a href="https://github.com/Genymobile/scrcpy">Genymobile / scrcpy</a></div>
+            </div>
+            <div class="description">
+                Display and control your Android device
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：[!WARNING] This GitHub repo () is the only official source for the project. Do not download releases from random websites, even if their name contains scrcpy.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Its features include: audio forwarding (Android 11+) recording virtual display Here are just some common examples. Capture the screen in H.265 (better quality), limit the size to 1920, limit the frame rate to 60fps, disable audio, and control the device by simulating a physical keyboard: The applica…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">android</span><span class="topic-badge">c</span><span class="topic-badge">camera</span><span class="topic-badge">ffmpeg</span><span class="topic-badge">libav</span><span class="topic-badge">mirroring</span><span class="topic-badge">recording</span><span class="topic-badge">screen</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#555555"></span>C</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 157,568</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +165 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 14,443</span>
+                <span class="stat"><span class="stat-icon">📋</span> 2958 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2天前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">10</div>
+                <div class="card-title"><a href="https://github.com/horizon-rust/horizon">horizon-rust / horizon</a></div>
+            </div>
+            <div class="description">
+                Minecraft 26.3 rewritten in Rust.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Play on existing worlds and servers. Install guide · Docs · Mods ·
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Dedicated server: Server software for high performance, low memory usage, and near instant startup. See the server benchmark. Your own copy of Minecraft: Java Edition. Horizon ships no Minecraft files. It builds them from the game you bought, so install version 26.3 and start it once. Windows, macOS…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；近期新项目；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">game-engine</span><span class="topic-badge">gamedev</span><span class="topic-badge">linux</span><span class="topic-badge">minecraft</span><span class="topic-badge">minecraft-java</span><span class="topic-badge">reimplementation</span><span class="topic-badge">rust</span><span class="topic-badge">voxel</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 12,427</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +131 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,439</span>
+                <span class="stat"><span class="stat-icon">📋</span> 1578 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://playhorizon.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">11</div>
+                <div class="card-title"><a href="https://github.com/openai/skills">openai / skills</a></div>
+            </div>
+            <div class="description">
+                Skills Catalog for Codex
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：[!IMPORTANT] This repository is deprecated. For current Codex skill and plugin examples, use the OpenAI Plugins repository. If you want to add your own skills to Codex, follow the Build plugins guide, which includes instructions for creating a skill-only plugin. Agent Skills are folders of instructions, scripts, and resources that AI agents can discover and use to perform at specific tasks. Write 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">This repository is deprecated. For current Codex skill and plugin examples, use the OpenAI Plugins repository. If you want to add your own skills to Codex, follow the Build plugins guide, which includes instructions for creating a skill-only plugin. Agent Skills are folders of instructions, scripts,…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 29,700</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +99 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,155</span>
+                <span class="stat"><span class="stat-icon">📋</span> 305 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1个月前</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">12</div>
+                <div class="card-title"><a href="https://github.com/openai/openai-cookbook">openai / openai-cookbook</a></div>
+            </div>
+            <div class="description">
+                Examples and guides for using the OpenAI API
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：✨ Navigate at cookbook.openai.com Example code and guides for accomplishing common tasks with the OpenAI API. To run these examples, you'll need an OpenAI account and associated API key (create a free account here). Set an environment variable called OPENAI_API_KEY with your API key. Alternatively, in most IDEs such as Visual Studio Code, you can create an .env file at the root of your repo contai
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Example code and guides for accomplishing common tasks with the OpenAI API. To run these examples, you'll need an OpenAI account and associated API key (create a free account here). Set an environment variable called OPENAI_API_KEY with your API key. Alternatively, in most IDEs such as Visual Studio…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">chatgpt</span><span class="topic-badge">gpt-4</span><span class="topic-badge">openai</span><span class="topic-badge">openai-api</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#DA5B0B"></span>Jupyter Notebook</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 77,981</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +70 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 13,176</span>
+                <span class="stat"><span class="stat-icon">📋</span> 423 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于13小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://cookbook.openai.com" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">13</div>
+                <div class="card-title"><a href="https://github.com/qbittorrent/qBittorrent">qbittorrent / qBittorrent</a></div>
+            </div>
+            <div class="description">
+                qBittorrent BitTorrent client
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：qBittorrent is a [BitTorrent] client programmed in C++ / Qt that uses [libtorrent] (sometimes called libtorrent-rasterbar) by Arvid Norberg. It aims to be a good alternative to all other BitTorrent clients out there. qBittorrent is fast, stable and provides Unicode
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">support as well as many features. The free [IP to Country Lite database] by [DB-IP] is used for resolving the countries of peers. The database is licensed under the [Creative Commons Attribution 4.0 International License]. Refer to the [INSTALL] file. Please report any bug (or feature request) to: O…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">bittorrent</span><span class="topic-badge">bittorrent-client</span><span class="topic-badge">c-plus-plus</span><span class="topic-badge">crossplatform</span><span class="topic-badge">torrent</span><span class="topic-badge">torrent-client</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 42,511</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +40 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 5,105</span>
+                <span class="stat"><span class="stat-icon">📋</span> 2823 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.qbittorrent.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            数据来源：<a href="https://github.com/trending">GitHub Trending</a> · 每日 09:00（北京时间）自动生成
+        </div>
+    </div>
+</body>
+</html>
