@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 趋势项目日报 - 2026-12-19</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f6f8fa; color: #1f2328; line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #6e40c9 0%, #2563eb 100%);
+            color: white; padding: 48px 20px 40px; text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .header h1 a { color: white; text-decoration: none; }
+        .header .meta { font-size: 14px; opacity: 0.9; }
+        .container { max-width: 960px; margin: -20px auto 0; padding: 0 16px 48px; position: relative; }
+        .summary {
+            background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex; gap: 16px; justify-content: space-around; flex-wrap: wrap;
+        }
+        .summary-item { text-align: center; min-width: 100px; }
+        .summary-item .value { font-size: 28px; font-weight: 700; color: #6e40c9; }
+        .summary-item .label { font-size: 12px; color: #848d97; margin-top: 4px; }
+        .card {
+            background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+        .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .rank {
+            font-size: 13px; color: #848d97; font-weight: 700;
+            background: #f6f8fa; border-radius: 8px; min-width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .rank.top3 { background: linear-gradient(135deg, #6e40c9, #2563eb); color: white; }
+        .card-title { font-size: 17px; font-weight: 600; }
+        .card-title a { color: #0969da; text-decoration: none; }
+        .card-title a:hover { text-decoration: underline; }
+        .description { color: #59636e; font-size: 14px; margin-bottom: 8px; padding-left: 40px; }
+        .readme-summary {
+            background: #f6f8fa; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #59636e;
+            border-left: 3px solid #d0d7de; line-height: 1.7;
+        }
+        .readme-summary .label { font-weight: 600; color: #656d76; }
+        .scenarios {
+            background: #fff8e1; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #5d4037;
+            border-left: 3px solid #ffa000; line-height: 1.8;
+        }
+        .scenarios .label { font-weight: 600; color: #e65100; display: block; margin-bottom: 4px; }
+        .scenarios .scenario-item { display: block; padding-left: 8px; }
+        .recommendation {
+            margin: 6px 0 8px 40px; font-size: 13px; color: #1a7f37; font-weight: 500;
+        }
+        .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px 40px; }
+        .topic-badge {
+            background: #ddf4ff; color: #0969da; padding: 2px 10px;
+            border-radius: 20px; font-size: 11px; font-weight: 500;
+        }
+        .card-footer {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            font-size: 12px; color: #59636e; padding-left: 40px;
+        }
+        .lang-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 10px; border-radius: 20px; font-size: 11px;
+            font-weight: 500; background: #f6f8fa;
+        }
+        .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .stat { display: inline-flex; align-items: center; gap: 3px; }
+        .stat-icon { font-size: 13px; }
+        .stars-today { color: #1a7f37; font-weight: 600; }
+        .footer-note { text-align: center; color: #848d97; font-size: 12px; margin-top: 32px; }
+        .footer-note a { color: #0969da; text-decoration: none; }
+        .report-list { list-style: none; }
+        .report-item {
+            background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e9ecef;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .report-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .report-item a { color: #0969da; text-decoration: none; font-size: 16px; font-weight: 600; }
+        .report-item a:hover { text-decoration: underline; }
+        .report-item .date { color: #848d97; font-size: 13px; margin-top: 4px; }
+        @media (max-width: 600px) {
+            .card-footer { gap: 10px; } .summary { gap: 12px; }
+            .summary-item .value { font-size: 22px; }
+            .description, .readme-summary, .scenarios, .recommendation, .topics, .card-footer { padding-left: 0; margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><a href="../index.html">🔥 GitHub 趋势项目日报</a></h1>
+        <div class="meta">2026-12-19 · 共 13 个项目</div>
+    </div>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-item">
+                <div class="value">13</div>
+                <div class="label">趋势项目</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">9</div>
+                <div class="label">编程语言</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">6,888</div>
+                <div class="label">今日新增 Star 总数</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">1</div>
+                <div class="card-title"><a href="https://github.com/mattpocock/skills">mattpocock / skills</a></div>
+            </div>
+            <div class="description">
+                Skills for Real Engineers. Straight from my .agents directory.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：My agent skills that I use every day to do real engineering - not vibe coding. Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve. These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on d
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The Problem. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all. This is just the same in the AI age. There is a communication gap between you and the agent. Th…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日爆发式增长；活跃维护中；社区贡献活跃</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 352,249</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,243 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 29,869</span>
+                <span class="stat"><span class="stat-icon">📋</span> 229 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于15小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://aihero.dev/skills" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">2</div>
+                <div class="card-title"><a href="https://github.com/shanraisshan/claude-code-best-practice">shanraisshan / claude-code-best-practice</a></div>
+            </div>
+            <div class="description">
+                from vibe coding to agentic engineering - practice makes claude perfect
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：from vibe coding to agentic engineering - practice makes claude perfect Boris Cherny on X (tweet 1 · tweet 2 · tweet 3) [!TIP] Visit the How to Use section to take full advantage of this repo.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Prompting · Planning · Context · Session · CLAUDE.md + .claude/rules · Agents · Commands · Skills · Hooks · Workflows · Advanced · Git / PR · Debugging · Utilities · Daily · Usage / Limits ■ Prompting (3) ■ Planning/Specs (7) ■ Context (5) ■ Usage / Limits (2) Spinner Verbs &amp; Tips (extracted from CL…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；今日爆发式增长；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agentic-ai</span><span class="topic-badge">agentic-coding</span><span class="topic-badge">agentic-engineering</span><span class="topic-badge">agentic-workflow</span><span class="topic-badge">ai</span><span class="topic-badge">ai-agents</span><span class="topic-badge">anthropic</span><span class="topic-badge">best-practices</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 73,731</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,184 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 7,154</span>
+                <span class="stat"><span class="stat-icon">📋</span> 77 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://linkedin.com/in/shanraisshan" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">3</div>
+                <div class="card-title"><a href="https://github.com/openai/plugins">openai / plugins</a></div>
+            </div>
+            <div class="description">
+                OpenAI Plugins
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：This repository contains a curated collection of Codex plugin examples. Each plugin lives under plugins// with a required .codex-plugin/plugin.json manifest and optional companion surfaces such as skills/, .app.json, .mcp.json, plugin-level agents/, commands/,
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">This repository contains a curated collection of Codex plugin examples. Each plugin lives under plugins// with a required .codex-plugin/plugin.json manifest and optional companion surfaces such as skills/, .app.json, .mcp.json, plugin-level agents/, commands/, Highlighted richer examples in this rep…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日爆发式增长；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 12,081</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,136 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,417</span>
+                <span class="stat"><span class="stat-icon">📋</span> 112 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1天前</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">4</div>
+                <div class="card-title"><a href="https://github.com/commaai/openpilot">commaai / openpilot</a></div>
+            </div>
+            <div class="description">
+                openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Currently, it upgrades the driver assistance system in 325+ supported cars. Quick start: bash &lt;(curl -fsSL openpilot.comma.ai) To use openpilot in a car, you need four things: 1. Supported Device: a comma four, available at comma.ai/shop/comma-four.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">* Information about running openpilot lives on the community wiki Want to get paid to work on openpilot? comma is hiring and offers lots of bounties for external contributors. * openpilot observes ISO26262 guidelines, see SAFETY.md for more details. * openpilot has software-in-the-loop tests that ru…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">advanced-driver-assistance-systems</span><span class="topic-badge">driver-assistance-systems</span><span class="topic-badge">robotics</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 65,898</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +719 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 11,623</span>
+                <span class="stat"><span class="stat-icon">📋</span> 231 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://comma.ai/openpilot" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">5</div>
+                <div class="card-title"><a href="https://github.com/google-gemini/gemini-skills">google-gemini / gemini-skills</a></div>
+            </div>
+            <div class="description">
+                Skills for the Gemini API, SDK and model/agent interactions
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：A library of skills for the Gemini API, SDK and model interactions. LLMs have fixed knowledge, being trained at a specific point in time. Software dev is fast paced and changes often, where new libraries are launched every day and best practices evolve quickly.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">example, models don't know about themselves when they're trained, and they aren't necessarily aware of subtle changes in best practices (like [thought circulation](https://aistudio.google.com/docs/thought-signatures.md)) or SDK changes. You can find additional information about setting up your codin…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；今日增长强劲；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">gemini</span><span class="topic-badge">gemini-api</span><span class="topic-badge">skills</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 6,666</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +718 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 683</span>
+                <span class="stat"><span class="stat-icon">📋</span> 23 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于13小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://ai.google.dev/gemini-api/docs" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">6</div>
+                <div class="card-title"><a href="https://github.com/obra/superpowers">obra / superpowers</a></div>
+            </div>
+            <div class="description">
+                An agentic skills framework &amp; software development methodology that works.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. How it works Commercial Services Getting Started
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them. How it works Commercial Services</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai</span><span class="topic-badge">brainstorming</span><span class="topic-badge">coding</span><span class="topic-badge">obra</span><span class="topic-badge">sdlc</span><span class="topic-badge">skills</span><span class="topic-badge">subagent-driven-development</span><span class="topic-badge">superpowers</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 340,528</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +712 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 30,310</span>
+                <span class="stat"><span class="stat-icon">📋</span> 242 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于11小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">7</div>
+                <div class="card-title"><a href="https://github.com/Leonxlnx/cinetic">Leonxlnx / cinetic</a></div>
+            </div>
+            <div class="description">
+                Cinematic launch films and motion design from code, directed by your coding agent.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Watch with sound · 60 seconds · 1080p60 · Captions · Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it. This one-minute showcase was made with Studio. The clips are e
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Cinetic v3 is a motion design skill for coding agents. Give your agent a brief for a launch, a feature demo, a product update or an explainer. Cinetic Studio helps it write the script, animate the artwork, cut to music and check the export. You get the film and the code to change it. This one-minute…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；今日增长强劲；近期新项目；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent-skills</span><span class="topic-badge">claude-code</span><span class="topic-badge">claude-skills</span><span class="topic-badge">launch-video</span><span class="topic-badge">motion-design</span><span class="topic-badge">remotion</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 4,253</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +677 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 287</span>
+                <span class="stat"><span class="stat-icon">📋</span> 13 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2天前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">8</div>
+                <div class="card-title"><a href="https://github.com/aquasecurity/trivy">aquasecurity / trivy</a></div>
+            </div>
+            <div class="description">
+                Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：📖 Documentation Trivy (pronunciation) is a comprehensive and versatile security scanner. Trivy has scanners that look for security issues, and targets where it can find those issues. Targets (what Trivy can scan):
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">To learn more, go to the Trivy homepage for feature highlights, or to the Documentation site for detailed information. Trivy is available in most common distribution channels. The full list of installation options is available in the [Installation] page. Here are a few popular examples: brew install…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">containers</span><span class="topic-badge">devsecops</span><span class="topic-badge">docker</span><span class="topic-badge">go</span><span class="topic-badge">golang</span><span class="topic-badge">hacktoberfest</span><span class="topic-badge">iac</span><span class="topic-badge">infrastructure-as-code</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 41,147</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +323 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,093</span>
+                <span class="stat"><span class="stat-icon">📋</span> 386 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于17小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://trivy.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">9</div>
+                <div class="card-title"><a href="https://github.com/unitycatalog/unitycatalog">unitycatalog / unitycatalog</a></div>
+            </div>
+            <div class="description">
+                Open, Multi-modal Catalog for Data &amp; AI
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Unity Catalog is the industry’s only universal governance and ontology platform for data, AI, and agents. Unified catalog for data and AI - Govern, audit and secure tabular data, unstructured assets, agents, MCPs and AI assets with a single interface. Unity Ontology (prototype, coming in 1.0) - An open, governed context layer for AI agents and people—combining curated business definitions (Pages),
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">An example project is provided to demonstrate how to use the UC SDK for various assets as well as provide a convenient way to explore the content of any UC server implementation. If you prefer to run Unity Catalog in Docker use docker compose up. See the Docker Compose docs for more details. You hav…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">apache-iceberg</span><span class="topic-badge">apache-spark</span><span class="topic-badge">catalog-managed-tables</span><span class="topic-badge">delta-lake</span><span class="topic-badge">iceberg-rest-catalog</span><span class="topic-badge">unity-catalog</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#b07219"></span>Java</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 4,095</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +68 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 761</span>
+                <span class="stat"><span class="stat-icon">📋</span> 556 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于4小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://unitycatalog.io/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">10</div>
+                <div class="card-title"><a href="https://github.com/NVIDIA/physicsnemo">NVIDIA / physicsnemo</a></div>
+            </div>
+            <div class="description">
+                PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Documentation · Examples · Models · Blog ·
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Examples · Models · Blog · Discussions · For CUDA 12, a basic install, optional features, or source setup, refer to installation options. Every visual above comes from a PhysicsNeMo recipe or workflow. PyTorch-native and composable. Use a complete architecture, a layer, a numerical Browse the comple…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">cfd</span><span class="topic-badge">deep-learning</span><span class="topic-badge">machine-learning</span><span class="topic-badge">nvidia-gpu</span><span class="topic-badge">nvidia-warp</span><span class="topic-badge">pde</span><span class="topic-badge">physics</span><span class="topic-badge">physics-ai</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 3,869</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +38 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 894</span>
+                <span class="stat"><span class="stat-icon">📋</span> 156 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于4小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://developer.nvidia.com/physicsnemo" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">11</div>
+                <div class="card-title"><a href="https://github.com/php/php-src">php / php-src</a></div>
+            </div>
+            <div class="description">
+                The PHP Interpreter
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：alt="PHP" src="https://www.php.net/images/logos/new-php-logo.svg" width="150" PHP is a popular general-purpose scripting language that is especially suited to
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The qa.php.net site provides more detailed info about testing and quality assurance. After a successful build (and test), PHP may be installed with: `shell New features require an RFC and must be accepted by the developers. See Request for comments - RFC and Voting on PHP features for more informati…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#555555"></span>C</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 42,005</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +24 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 8,566</span>
+                <span class="stat"><span class="stat-icon">📋</span> 2511 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于7小时前</span><span class="stat"><span class="stat-icon">📄</span> BSD-3-Clause</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.php.net" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">12</div>
+                <div class="card-title"><a href="https://github.com/fastrepl/anarlog">fastrepl / anarlog</a></div>
+            </div>
+            <div class="description">
+                Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK &amp; native Rust/GPUI alternative to Granola.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：anarlog is an open-source alternative to Granola. It takes notes in your meetings without sending a bot to join the call: it listens to your device audio, can transcribe on your machine, and keeps your notes in a local SQLite database. On macOS 15 or later: `bash brew install --cask anarlog
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Cloud is optional. Local recording and notes don't require an account. Hosted AI, encrypted CloudSync, and sharing are Anarlog Pro features, and Anarlog Cloud runs in the US. CloudSync is on by default for Pro and starts once encryption setup finishes; you can turn it off in Settings → Sync. MIT-lic…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ai-notetaker</span><span class="topic-badge">byok</span><span class="topic-badge">gpui</span><span class="topic-badge">local-first</span><span class="topic-badge">mcp</span><span class="topic-badge">meeting-notes</span><span class="topic-badge">notetaking</span><span class="topic-badge">open-source</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 10,672</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +24 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 889</span>
+                <span class="stat"><span class="stat-icon">📋</span> 38 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://anarlog.so" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">13</div>
+                <div class="card-title"><a href="https://github.com/vllm-project/vllm-ascend">vllm-project / vllm-ascend</a></div>
+            </div>
+            <div class="description">
+                Community maintained hardware plugin for vLLM on Huawei Ascend
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：vLLM Ascend Plugin Latest News 🔥 [2026/12] We released the new post release v0.30.0.post2! Please follow the official guide to start using vLLM Ascend Plugin on Ascend. [2026/10] We released the new official version v0.30.0! Please follow the official guide to start using vLLM Ascend Plugin on Ascend.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">For detailed information on supported models and features, please refer to the Support Matrix. DeepWiki is a dynamic knowledge base collaboratively maintained by the community and AI, designed to provide you with deeper technical insights beyond conventional documentation. If official documentation …</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">inference</span><span class="topic-badge">llm</span><span class="topic-badge">llm-serving</span><span class="topic-badge">llmops</span><span class="topic-badge">mlops</span><span class="topic-badge">model-serving</span><span class="topic-badge">transformer</span><span class="topic-badge">vllm</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 3,528</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +22 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 3,081</span>
+                <span class="stat"><span class="stat-icon">📋</span> 5822 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://docs.vllm.ai/projects/ascend" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            数据来源：<a href="https://github.com/trending">GitHub Trending</a> · 每日 09:00（北京时间）自动生成
+        </div>
+    </div>
+</body>
+</html>
