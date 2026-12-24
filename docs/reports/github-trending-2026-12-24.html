@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 趋势项目日报 - 2026-12-24</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f6f8fa; color: #1f2328; line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #6e40c9 0%, #2563eb 100%);
+            color: white; padding: 48px 20px 40px; text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .header h1 a { color: white; text-decoration: none; }
+        .header .meta { font-size: 14px; opacity: 0.9; }
+        .container { max-width: 960px; margin: -20px auto 0; padding: 0 16px 48px; position: relative; }
+        .summary {
+            background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex; gap: 16px; justify-content: space-around; flex-wrap: wrap;
+        }
+        .summary-item { text-align: center; min-width: 100px; }
+        .summary-item .value { font-size: 28px; font-weight: 700; color: #6e40c9; }
+        .summary-item .label { font-size: 12px; color: #848d97; margin-top: 4px; }
+        .card {
+            background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+        .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .rank {
+            font-size: 13px; color: #848d97; font-weight: 700;
+            background: #f6f8fa; border-radius: 8px; min-width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .rank.top3 { background: linear-gradient(135deg, #6e40c9, #2563eb); color: white; }
+        .card-title { font-size: 17px; font-weight: 600; }
+        .card-title a { color: #0969da; text-decoration: none; }
+        .card-title a:hover { text-decoration: underline; }
+        .description { color: #59636e; font-size: 14px; margin-bottom: 8px; padding-left: 40px; }
+        .readme-summary {
+            background: #f6f8fa; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #59636e;
+            border-left: 3px solid #d0d7de; line-height: 1.7;
+        }
+        .readme-summary .label { font-weight: 600; color: #656d76; }
+        .scenarios {
+            background: #fff8e1; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #5d4037;
+            border-left: 3px solid #ffa000; line-height: 1.8;
+        }
+        .scenarios .label { font-weight: 600; color: #e65100; display: block; margin-bottom: 4px; }
+        .scenarios .scenario-item { display: block; padding-left: 8px; }
+        .recommendation {
+            margin: 6px 0 8px 40px; font-size: 13px; color: #1a7f37; font-weight: 500;
+        }
+        .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px 40px; }
+        .topic-badge {
+            background: #ddf4ff; color: #0969da; padding: 2px 10px;
+            border-radius: 20px; font-size: 11px; font-weight: 500;
+        }
+        .card-footer {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            font-size: 12px; color: #59636e; padding-left: 40px;
+        }
+        .lang-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 10px; border-radius: 20px; font-size: 11px;
+            font-weight: 500; background: #f6f8fa;
+        }
+        .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .stat { display: inline-flex; align-items: center; gap: 3px; }
+        .stat-icon { font-size: 13px; }
+        .stars-today { color: #1a7f37; font-weight: 600; }
+        .footer-note { text-align: center; color: #848d97; font-size: 12px; margin-top: 32px; }
+        .footer-note a { color: #0969da; text-decoration: none; }
+        .report-list { list-style: none; }
+        .report-item {
+            background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e9ecef;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .report-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .report-item a { color: #0969da; text-decoration: none; font-size: 16px; font-weight: 600; }
+        .report-item a:hover { text-decoration: underline; }
+        .report-item .date { color: #848d97; font-size: 13px; margin-top: 4px; }
+        @media (max-width: 600px) {
+            .card-footer { gap: 10px; } .summary { gap: 12px; }
+            .summary-item .value { font-size: 22px; }
+            .description, .readme-summary, .scenarios, .recommendation, .topics, .card-footer { padding-left: 0; margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><a href="../index.html">🔥 GitHub 趋势项目日报</a></h1>
+        <div class="meta">2026-12-24 · 共 23 个项目</div>
+    </div>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-item">
+                <div class="value">23</div>
+                <div class="label">趋势项目</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">7</div>
+                <div class="label">编程语言</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">7,233</div>
+                <div class="label">今日新增 Star 总数</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">1</div>
+                <div class="card-title"><a href="https://github.com/NVIDIA/NOCA">NVIDIA / NOCA</a></div>
+            </div>
+            <div class="description">
+                NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Docs  ·  Quick Start  ·  CLI Reference  ·  Examples  · 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Examples  ·  Paper  ·  Blog  ·  NOCA is an experimental toolkit for researchers studying secure computer use by AI agents across desktop applications, browsers and terminals. Use it to run a task on an isolated target machine, vary the models used for planning and execution, and inspect tool approva…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日爆发式增长；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 11,452</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +2,957 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 949</span>
+                <span class="stat"><span class="stat-icon">📋</span> 100 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1天前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://docs.nvidia.com/noca/docs/overview" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">2</div>
+                <div class="card-title"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder / ui-ux-pro-max-skill</a></div>
+            </div>
+            <div class="description">
+                An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：🇦🇿 Azərbaycanca 🇸🇦 العربية 🇮🇩 Bahasa Indonesia 🇯🇵 日本語
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The flagship feature of v2.0 is the Design System Generator - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds. +----------------------------------------------------------------------------------------+ +--------------…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日爆发式增长；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai-skills</span><span class="topic-badge">antigravity</span><span class="topic-badge">claude</span><span class="topic-badge">claude-code</span><span class="topic-badge">codex</span><span class="topic-badge">command-line</span><span class="topic-badge">copilot</span><span class="topic-badge">cursor-ai</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 168,866</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,249 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 17,626</span>
+                <span class="stat"><span class="stat-icon">📋</span> 129 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于14小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.uupm.cc/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">3</div>
+                <div class="card-title"><a href="https://github.com/kalil0321/reverse-api-engineer">kalil0321 / reverse-api-engineer</a></div>
+            </div>
+            <div class="description">
+                Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Turn websites into APIs. Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses. 1. You give it a website and a goal ("fetch all Apple jobs"). 2. A browser visits the site, either driven by you or by an AI agent. 3. Network traffic is captured to a HAR file.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Then ask your agent for what you need, for example "get me a typed client for the job search on this careers page". The skill lives in skills/reverse-api-engineer. `bash reverse-api-engineer fetch all apple jobs from their careers page</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；今日增长强劲；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 8,969</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +851 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 877</span>
+                <span class="stat"><span class="stat-icon">📋</span> 9 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1天前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://reverseapi.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">4</div>
+                <div class="card-title"><a href="https://github.com/ruvnet/RuView">ruvnet / RuView</a></div>
+            </div>
+            <div class="description">
+                π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Turn ordinary WiFi into a spatial intelligence / sensing system. Detect people, measure breathing and heart rate, track movement, and monitor rooms — through walls, in the dark, with no cameras or wearables. Just physics. Works natively with the four major smart-home ecosystems: Home Assistant via the HA-DISCO MQTT publisher, Apple Home &amp; HomePod as a discoverable HAP-1.1 bridge, Google Home + Ama
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Turn ordinary WiFi into a spatial intelligence / sensing system. Detect people, measure breathing and heart rate, track movement, and monitor rooms — through walls, in the dark, with no cameras or wearables. Just physics. Works natively with the four major smart-home ecosystems: Home Assistant via t…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">claude</span><span class="topic-badge">claude-code</span><span class="topic-badge">esp32</span><span class="topic-badge">firmware</span><span class="topic-badge">home-assistant</span><span class="topic-badge">home-automation</span><span class="topic-badge">iot</span><span class="topic-badge">mcp</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 110,212</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +649 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 14,188</span>
+                <span class="stat"><span class="stat-icon">📋</span> 457 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://cognitum.one" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">5</div>
+                <div class="card-title"><a href="https://github.com/earendil-works/pi">earendil-works / pi</a></div>
+            </div>
+            <div class="description">
+                AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：New issues and PRs from new contributors are auto-closed by default. Maintainers review auto-closed issues daily. See CONTRIBUTING.md. Pi is a minimal, extensible agent harness that you can make your own. Adapt Pi to your workflows, not the other way around. Customize Pi with extensions, skills, prompt templates, and themes. Bundle them as Pi packages and share via npm or git. Pi ships with powerf
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Pi ships with powerful defaults but skips features like sub-agents and plan mode. Ask Pi to build what you want, or install a package that does it your way. Use Pi interactively, automate it in print or JSON mode, control it over RPC, or build apps with the Pi TypeScript SDK. See OpenClaw for a real…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 129,085</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +526 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 16,777</span>
+                <span class="stat"><span class="stat-icon">📋</span> 340 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于7小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">6</div>
+                <div class="card-title"><a href="https://github.com/alibaba/open-code-review">alibaba / open-code-review</a></div>
+            </div>
+            <div class="description">
+                Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：English | 简体中文 | 日本語 | 한국어 | Русский | Türkçe | Français | Tiếng Việt | Bahasa Indonesia | Português (Brasil) Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">It reads Git diffs, sends changed files to a configurable LLM via an agent with tool-use capabilities, and generates structured review comments with line-level precision. The agent can read full file contents, search the codebase, inspect other changed files for context, and produce deep reviews — n…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent</span><span class="topic-badge">agent-skills</span><span class="topic-badge">code-review</span><span class="topic-badge">code-review-assistant</span><span class="topic-badge">harness</span><span class="topic-badge">repository-level-context</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 60,535</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +414 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 4,683</span>
+                <span class="stat"><span class="stat-icon">📋</span> 308 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://open-codereview.ai" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">7</div>
+                <div class="card-title"><a href="https://github.com/mrdoob/three.js">mrdoob / three.js</a></div>
+            </div>
+            <div class="description">
+                JavaScript 3D Library.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：The aim of the project is to create an easy-to-use, lightweight, cross-browser, general-purpose 3D library. The current builds only include WebGL and WebGPU renderers but SVG and CSS3D renderers are also available as addons. Examples — Docs — Manual —
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Examples — Docs — Manual — Wiki —</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">3d</span><span class="topic-badge">augmented-reality</span><span class="topic-badge">canvas</span><span class="topic-badge">html5</span><span class="topic-badge">javascript</span><span class="topic-badge">svg</span><span class="topic-badge">virtual-reality</span><span class="topic-badge">webaudio</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 122,406</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +150 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 37,472</span>
+                <span class="stat"><span class="stat-icon">📋</span> 411 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于5小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://threejs.org/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">8</div>
+                <div class="card-title"><a href="https://github.com/n8n-io/n8n">n8n-io / n8n</a></div>
+            </div>
+            <div class="description">
+                Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production. AI-Native Automation Platform: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools Model Flexibility, 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">💡 Example Workflows 🤖 AI &amp; LangChain Guide 👥 Community Forum 📖 Community Tutorials Enterprise Licenses available for additional features and support. Additional information about the license model can be found in the docs. Found a bug 🐛 or have a feature idea ✨? Check our Contributing Guide for a se…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai</span><span class="topic-badge">apis</span><span class="topic-badge">automation</span><span class="topic-badge">cli</span><span class="topic-badge">data-flow</span><span class="topic-badge">development</span><span class="topic-badge">integration-framework</span><span class="topic-badge">integrations</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 215,249</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +139 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 61,973</span>
+                <span class="stat"><span class="stat-icon">📋</span> 1168 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://n8n.io" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">9</div>
+                <div class="card-title"><a href="https://github.com/vllm-project/vllm">vllm-project / vllm</a></div>
+            </div>
+            <div class="description">
+                A high-throughput and memory-efficient inference and serving engine for LLMs
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Easy, fast, and cheap LLM serving for everyone 🔥 We have built a vLLM website to help you get started with vLLM. Please visit vllm.ai to learn more. For events, please visit vllm.ai/events to join us. vLLM is a fast and easy-to-use library for LLM inference and serving.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">For technical questions and feature requests, please use GitHub Issues For discussing with fellow users, please use the vLLM Forum For coordinating contributions and development, please use Slack For security disclosures, please use GitHub's Security Advisories feature For security disclosures, plea…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">amd</span><span class="topic-badge">blackwell</span><span class="topic-badge">cuda</span><span class="topic-badge">deepseek</span><span class="topic-badge">deepseek-v3</span><span class="topic-badge">gpt</span><span class="topic-badge">gpt-oss</span><span class="topic-badge">inference</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 99,468</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +55 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 26,733</span>
+                <span class="stat"><span class="stat-icon">📋</span> 13983 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://vllm.ai" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">10</div>
+                <div class="card-title"><a href="https://github.com/golang/go">golang / go</a></div>
+            </div>
+            <div class="description">
+                The Go programming language
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Go is an open source programming language that makes it easy to build simple, reliable, and efficient software. Gopher image by Renee French, licensed under Creative Commons 4.0 Attribution license. Our canonical Git repository is located at https://go.googlesource.com/go.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">places to ask questions about the Go language.</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">go</span><span class="topic-badge">golang</span><span class="topic-badge">language</span><span class="topic-badge">programming-language</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 138,446</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +45 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 19,595</span>
+                <span class="stat"><span class="stat-icon">📋</span> 10289 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于9小时前</span><span class="stat"><span class="stat-icon">📄</span> BSD-3-Clause</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://go.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">11</div>
+                <div class="card-title"><a href="https://github.com/pydantic/pydantic">pydantic / pydantic</a></div>
+            </div>
+            <div class="description">
+                Data validation using Python type hints
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Data validation using Python type hints. Fast and extensible, Pydantic plays nicely with your linters/IDE/brain. Define how data should be in pure, canonical Python 1+; validate it with Pydantic. Logfire is an observability and evaluation platform for AI applications and agents. Debug and trace agent execution, evaluate AI outputs, and manage model interactions through an integrated AI gateway.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Pydantic V2 is a ground-up rewrite that offers many new features, performance improvements, and some breaking changes compared to Pydantic V1. If you're using Pydantic V1 you may want to look at the pydantic V1.10 Documentation or, 1.10.X-fixes git branch. Pydantic V2 also ships with the latest vers…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">hints</span><span class="topic-badge">json-schema</span><span class="topic-badge">parsing</span><span class="topic-badge">pydantic</span><span class="topic-badge">python</span><span class="topic-badge">python310</span><span class="topic-badge">python311</span><span class="topic-badge">python312</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 30,299</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +34 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 3,411</span>
+                <span class="stat"><span class="stat-icon">📋</span> 664 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1天前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://pydantic.dev/docs/validation" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">12</div>
+                <div class="card-title"><a href="https://github.com/appwrite/appwrite">appwrite / appwrite</a></div>
+            </div>
+            <div class="description">
+                The open-source cloud for agents &amp; devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：English | 简体中文 Appwrite is an MCP and agent-first, open-source platform for building and scaling apps. MCP is included, so coding agents can operate on a live Appwrite project. Appwrite is available as a managed cloud platform and can also be self-hosted on infrastructure you control. It is designed for the AI agents in your workflow as well as for developers. Connect Cursor, Claude Code, Codex, a
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Appwrite Databases - Model, query, and scale with Appwrite databases or managed PostgreSQL and MySQL, so you can match your use case and team needs. Appwrite Storage - Store files with compression, encryption, image transformations, and access control. Appwrite Functions - Deploy serverless function…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">android</span><span class="topic-badge">appwrite</span><span class="topic-badge">backend</span><span class="topic-badge">backend-as-a-service</span><span class="topic-badge">docker</span><span class="topic-badge">firebase</span><span class="topic-badge">firewall</span><span class="topic-badge">flutter</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 59,294</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +34 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 5,942</span>
+                <span class="stat"><span class="stat-icon">📋</span> 493 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> BSD-3-Clause</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://appwrite.io" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">13</div>
+                <div class="card-title"><a href="https://github.com/sveltejs/svelte">sveltejs / svelte</a></div>
+            </div>
+            <div class="description">
+                web development for the rest of us
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Svelte is a new way to build web applications. It's a compiler that takes your declarative components and converts them into efficient JavaScript that surgically updates the DOM. Learn more at the Svelte website, or stop by the Discord chatroom. Svelte is an MIT-licensed open source project with its ongoing development made possible entirely by fantastic volunteers. If you'd like to support their 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Svelte is a new way to build web applications. It's a compiler that takes your declarative components and converts them into efficient JavaScript that surgically updates the DOM. Learn more at the Svelte website, or stop by the Discord chatroom. Svelte is an MIT-licensed open source project with its…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">compiler</span><span class="topic-badge">template</span><span class="topic-badge">ui</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 90,282</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +24 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 5,442</span>
+                <span class="stat"><span class="stat-icon">📋</span> 937 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于7小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://svelte.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">14</div>
+                <div class="card-title"><a href="https://github.com/keycloak/keycloak">keycloak / keycloak</a></div>
+            </div>
+            <div class="description">
+                Open Source Identity and Access Management For Modern Applications and Services
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Add authentication to applications and secure services with minimum effort. No need to deal with storing users or authenticating users. Keycloak provides user federation, strong authentication, user management, fine-grained authorization, and more. * Documentation * User Mailing List - Mailing list for help and general questions about Keycloak
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">* User Mailing List - Mailing list for help and general questions about Keycloak * Join #keycloak for general questions, or #keycloak-dev on Slack for design and development discussions, by creating an account at https://slack.cncf.io/. If you have found a security vulnerability, please look at the …</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">keycloak</span><span class="topic-badge">oidc</span><span class="topic-badge">saml</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#b07219"></span>Java</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 38,671</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +23 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 9,424</span>
+                <span class="stat"><span class="stat-icon">📋</span> 3843 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.keycloak.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">15</div>
+                <div class="card-title"><a href="https://github.com/apache/kafka">apache / kafka</a></div>
+            </div>
+            <div class="description">
+                Apache Kafka - A distributed event streaming platform
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Apache Kafka is an open-source distributed event streaming platform used by thousands of companies for high-performance data pipelines, streaming analytics, data integration, and mission-critical applications. You need to have Java installed. We build and test Apache Kafka with Java versions 17 and 25. The release parameter in javac is set to 11 for the clients and streams modules, and 17 for the 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">For example, if you want to see more logs for clients project tests, you can modify the line in clients/src/test/resources/log4j2.yaml to level: INFO and then run: `bash ./gradlew cleanTest clients:test --tests NetworkClientTest The following example declares -PmaxTestRetries=1 and -PmaxTestRetryFai…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">java</span><span class="topic-badge">kafka</span><span class="topic-badge">scala</span><span class="topic-badge">streaming</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#b07219"></span>Java</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 34,500</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +17 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 15,793</span>
+                <span class="stat"><span class="stat-icon">📋</span> 796 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://kafka.apache.org/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">16</div>
+                <div class="card-title"><a href="https://github.com/electron/electron">electron / electron</a></div>
+            </div>
+            <div class="description">
+                Build cross-platform desktop apps with JavaScript, HTML, and CSS
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：:memo: Available Translations: 🇨🇳 🇧🇷 🇪🇸 🇯🇵 🇷🇺 🇫🇷 🇺🇸 🇩🇪. View these docs in other languages on our Crowdin project. The Electron framework lets you write cross-platform desktop applications using JavaScript, HTML and CSS. It is based on Node.js and
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">to build, run, and package small Electron experiments, to see code examples for all of Electron's APIs, and to try out different versions of Electron. It's designed to make the start of your journey with Electron easier. * electronjs.org/docs - All of Electron's documentation</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">c-plus-plus</span><span class="topic-badge">chrome</span><span class="topic-badge">css</span><span class="topic-badge">electron</span><span class="topic-badge">html</span><span class="topic-badge">javascript</span><span class="topic-badge">nodejs</span><span class="topic-badge">v8</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 124,572</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +17 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 18,010</span>
+                <span class="stat"><span class="stat-icon">📋</span> 840 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于17小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://electronjs.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">17</div>
+                <div class="card-title"><a href="https://github.com/mlflow/mlflow">mlflow / mlflow</a></div>
+            </div>
+            <div class="description">
+                The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：MLflow is the largest open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data. With over 60 million monthly downloads, thousands of organizations rely on MLflow each day to ship AI to production with confidence.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">MLflow's comprehensive feature set for agents and LLM applications includes production-grade observability, evaluation, prompt management, prompt optimization and an AI Gateway for managing costs and model access. Learn more at MLflow for LLMs and Agents. alt="follow on X(Twitter)" MLflow can be use…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agentops</span><span class="topic-badge">agents</span><span class="topic-badge">ai</span><span class="topic-badge">ai-governance</span><span class="topic-badge">apache-spark</span><span class="topic-badge">evaluation</span><span class="topic-badge">langchain</span><span class="topic-badge">llm-evaluation</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 29,779</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +14 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 6,813</span>
+                <span class="stat"><span class="stat-icon">📋</span> 1295 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://mlflow.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">18</div>
+                <div class="card-title"><a href="https://github.com/gohugoio/hugo">gohugoio / hugo</a></div>
+            </div>
+            <div class="description">
+                The world’s fastest framework for building websites.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：[contributing]: CONTRIBUTING.md A fast and flexible static site generator built with love by bep, spf13, and friends in Go. Website | Installation | Documentation | Support | Contributing | Mastodon Hugo is a static site generator written in Go, optimized for speed and designed for flexibility. With its advanced templating system and fast asset pipelines, Hugo renders a complete site in seconds, o
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">See the features section of the documentation for a comprehensive summary of Hugo's capabilities. Hugo is available in two editions. Use the standard edition unless you need additional features. Feature|standard|deploy :--|:-:|:-: Hugo is available in two editions. Use the standard edition unless yo…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">blog-engine</span><span class="topic-badge">cms</span><span class="topic-badge">content-management-system</span><span class="topic-badge">documentation-tool</span><span class="topic-badge">go</span><span class="topic-badge">hugo</span><span class="topic-badge">static-site-generator</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 90,977</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +14 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 8,495</span>
+                <span class="stat"><span class="stat-icon">📋</span> 257 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于4小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://gohugo.io" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">19</div>
+                <div class="card-title"><a href="https://github.com/mongodb/mongo">mongodb / mongo</a></div>
+            </div>
+            <div class="description">
+                The MongoDB Database
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Welcome to MongoDB! mongod - The database server. mongos - Sharding router. https://www.mongodb.com/try/download/community
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Technical questions about using MongoDB. https://mongodb.com/community/forums/c/server-dev Technical questions about building and developing MongoDB. MongoDB is free and the source is available. Versions released prior to October 16, 2018 are Technical questions about building and developing MongoDB…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">c-plus-plus</span><span class="topic-badge">database</span><span class="topic-badge">mongodb</span><span class="topic-badge">nosql</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 28,820</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +7 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 5,872</span>
+                <span class="stat"><span class="stat-icon">📋</span> 57 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2小时前</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.mongodb.com/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">20</div>
+                <div class="card-title"><a href="https://github.com/dmlc/xgboost">dmlc / xgboost</a></div>
+            </div>
+            <div class="description">
+                Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：=========== Documentation Resources Contributors
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">XGBoost provides a parallel tree boosting (also known as GBDT, GBM) that solve many data science problems in a fast and accurate way. The same code runs on major distributed environment (Kubernetes, Hadoop, SGE, Dask, Spark, PySpark) and can solve problems beyond billions of examples. License ------…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">distributed-systems</span><span class="topic-badge">gbdt</span><span class="topic-badge">gbm</span><span class="topic-badge">gbrt</span><span class="topic-badge">machine-learning</span><span class="topic-badge">xgboost</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f34b7d"></span>C++</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 29,207</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +5 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 9,049</span>
+                <span class="stat"><span class="stat-icon">📋</span> 479 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于17小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://xgboost.readthedocs.io/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">21</div>
+                <div class="card-title"><a href="https://github.com/eslint/eslint">eslint / eslint</a></div>
+            </div>
+            <div class="description">
+                Find and fix problems in your JavaScript code.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Website Configure ESLint Rules Contribute to ESLint
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Installation and Usage 1. Configuration 1. Version Support 1. Code of Conduct You can configure rules in your eslint.config.js files as in this example: import { defineConfig } from "eslint/config"; export default defineConfig([ files: ["/.js", "/.cjs", "/*.mjs"], No, ESLint and Prettier have dif…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ecmascript</span><span class="topic-badge">eslint</span><span class="topic-badge">javascript</span><span class="topic-badge">linter</span><span class="topic-badge">static-code-analysis</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 27,795</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +4 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 5,241</span>
+                <span class="stat"><span class="stat-icon">📋</span> 151 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于13小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://eslint.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">22</div>
+                <div class="card-title"><a href="https://github.com/evanw/esbuild">evanw / esbuild</a></div>
+            </div>
+            <div class="description">
+                An extremely fast bundler for the web
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Website Getting started Documentation Plugins
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The main goal of the esbuild bundler project is to bring about a new era of build tool performance, and create an easy-to-use modern bundler along the way. Major features: Extreme speed without needing a cache JavaScript, CSS, TypeScript, and JSX built-in Major features: Extreme speed without needin…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）</div>
+            <div class="topics"><span class="topic-badge">bundler</span><span class="topic-badge">commonjs</span><span class="topic-badge">compiler</span><span class="topic-badge">css</span><span class="topic-badge">esm</span><span class="topic-badge">javascript</span><span class="topic-badge">jsx</span><span class="topic-badge">minifier</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 40,359</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +4 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,448</span>
+                <span class="stat"><span class="stat-icon">📋</span> 771 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于4个月前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://esbuild.github.io/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">23</div>
+                <div class="card-title"><a href="https://github.com/solidjs/solid">solidjs / solid</a></div>
+            </div>
+            <div class="description">
+                A declarative, efficient, and flexible JavaScript library for building user interfaces.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Website • Docs • Tutorial • Playground • Discord Solid is a declarative JavaScript library for building user interfaces. Instead of a Virtual DOM, it compiles templates to real DOM nodes and updates them with fine-grained reactivity. Declare your state and use it throughout your app — when a piece of state changes, only the code that depends on it re-runs. import { createSignal } from "solid-js"; 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The public API differs from any Solid examples that predate 2.0. Before generating Solid 2.0 code, read: packages/solid/skills/solid-2.0/SKILL.md — the primer: the three rules that matter most, the 1.x → 2.0 corrections, and the primitives to reach for, in under 8 KB. packages/solid/CHEATSHEET.md — …</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">declarative</span><span class="topic-badge">fine-grained</span><span class="topic-badge">javascript</span><span class="topic-badge">jsx</span><span class="topic-badge">performance</span><span class="topic-badge">proxies</span><span class="topic-badge">reactive</span><span class="topic-badge">solid</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 37,244</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,265</span>
+                <span class="stat"><span class="stat-icon">📋</span> 81 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://solidjs.com" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            数据来源：<a href="https://github.com/trending">GitHub Trending</a> · 每日 09:00（北京时间）自动生成
+        </div>
+    </div>
+</body>
+</html>
