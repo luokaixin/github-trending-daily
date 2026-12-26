@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 趋势项目日报 - 2026-12-26</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f6f8fa; color: #1f2328; line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #6e40c9 0%, #2563eb 100%);
+            color: white; padding: 48px 20px 40px; text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .header h1 a { color: white; text-decoration: none; }
+        .header .meta { font-size: 14px; opacity: 0.9; }
+        .container { max-width: 960px; margin: -20px auto 0; padding: 0 16px 48px; position: relative; }
+        .summary {
+            background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex; gap: 16px; justify-content: space-around; flex-wrap: wrap;
+        }
+        .summary-item { text-align: center; min-width: 100px; }
+        .summary-item .value { font-size: 28px; font-weight: 700; color: #6e40c9; }
+        .summary-item .label { font-size: 12px; color: #848d97; margin-top: 4px; }
+        .card {
+            background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+        .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .rank {
+            font-size: 13px; color: #848d97; font-weight: 700;
+            background: #f6f8fa; border-radius: 8px; min-width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .rank.top3 { background: linear-gradient(135deg, #6e40c9, #2563eb); color: white; }
+        .card-title { font-size: 17px; font-weight: 600; }
+        .card-title a { color: #0969da; text-decoration: none; }
+        .card-title a:hover { text-decoration: underline; }
+        .description { color: #59636e; font-size: 14px; margin-bottom: 8px; padding-left: 40px; }
+        .readme-summary {
+            background: #f6f8fa; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #59636e;
+            border-left: 3px solid #d0d7de; line-height: 1.7;
+        }
+        .readme-summary .label { font-weight: 600; color: #656d76; }
+        .scenarios {
+            background: #fff8e1; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #5d4037;
+            border-left: 3px solid #ffa000; line-height: 1.8;
+        }
+        .scenarios .label { font-weight: 600; color: #e65100; display: block; margin-bottom: 4px; }
+        .scenarios .scenario-item { display: block; padding-left: 8px; }
+        .recommendation {
+            margin: 6px 0 8px 40px; font-size: 13px; color: #1a7f37; font-weight: 500;
+        }
+        .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px 40px; }
+        .topic-badge {
+            background: #ddf4ff; color: #0969da; padding: 2px 10px;
+            border-radius: 20px; font-size: 11px; font-weight: 500;
+        }
+        .card-footer {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            font-size: 12px; color: #59636e; padding-left: 40px;
+        }
+        .lang-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 10px; border-radius: 20px; font-size: 11px;
+            font-weight: 500; background: #f6f8fa;
+        }
+        .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .stat { display: inline-flex; align-items: center; gap: 3px; }
+        .stat-icon { font-size: 13px; }
+        .stars-today { color: #1a7f37; font-weight: 600; }
+        .footer-note { text-align: center; color: #848d97; font-size: 12px; margin-top: 32px; }
+        .footer-note a { color: #0969da; text-decoration: none; }
+        .report-list { list-style: none; }
+        .report-item {
+            background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e9ecef;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .report-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .report-item a { color: #0969da; text-decoration: none; font-size: 16px; font-weight: 600; }
+        .report-item a:hover { text-decoration: underline; }
+        .report-item .date { color: #848d97; font-size: 13px; margin-top: 4px; }
+        @media (max-width: 600px) {
+            .card-footer { gap: 10px; } .summary { gap: 12px; }
+            .summary-item .value { font-size: 22px; }
+            .description, .readme-summary, .scenarios, .recommendation, .topics, .card-footer { padding-left: 0; margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><a href="../index.html">🔥 GitHub 趋势项目日报</a></h1>
+        <div class="meta">2026-12-26 · 共 14 个项目</div>
+    </div>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-item">
+                <div class="value">14</div>
+                <div class="label">趋势项目</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">7</div>
+                <div class="label">编程语言</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">10,295</div>
+                <div class="label">今日新增 Star 总数</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">1</div>
+                <div class="card-title"><a href="https://github.com/ccch1mneyyy/dsh-Go">ccch1mneyyy / dsh-Go</a></div>
+            </div>
+            <div class="description">
+                dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：A community client for DeepSeek Harness and other coding agents, on Android · iOS · HarmonyOS · Windows · macOS · Linux (user guide · architecture). Chat with DSH natively on your phone, or switch to Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Qwen Code, Goose, Pi, and custom ACP agents in the same UI. Enter an API key once under Model Channels to share it across compatible agents, or c
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">A community client for DeepSeek Harness and other coding agents, on Android · iOS · HarmonyOS · Windows · macOS · Linux (user guide · architecture). Chat with DSH natively on your phone, or switch to Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Qwen Code, Goose, Pi, and custom ACP agents i…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；今日爆发式增长；近期新项目；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ai-agent</span><span class="topic-badge">android</span><span class="topic-badge">android-app</span><span class="topic-badge">coding-agent</span><span class="topic-badge">deepseek</span><span class="topic-badge">deepseek-harness</span><span class="topic-badge">dsh</span><span class="topic-badge">dsh-plugin</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00B4AB"></span>Dart</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 78,359</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +2,375 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 3,261</span>
+                <span class="stat"><span class="stat-icon">📋</span> 2178 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1天前</span><span class="stat"><span class="stat-icon">📄</span> AGPL-3.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="go.chimneys.ai" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">2</div>
+                <div class="card-title"><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">nextlevelbuilder / ui-ux-pro-max-skill</a></div>
+            </div>
+            <div class="description">
+                An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：🇦🇿 Azərbaycanca 🇸🇦 العربية 🇮🇩 Bahasa Indonesia 🇯🇵 日本語
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The flagship feature of v2.0 is the Design System Generator - an AI-powered reasoning engine that analyzes your project requirements and generates a complete, tailored design system in seconds. +----------------------------------------------------------------------------------------+ +--------------…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日爆发式增长；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai-skills</span><span class="topic-badge">antigravity</span><span class="topic-badge">claude</span><span class="topic-badge">claude-code</span><span class="topic-badge">codex</span><span class="topic-badge">command-line</span><span class="topic-badge">copilot</span><span class="topic-badge">cursor-ai</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 172,042</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,962 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 17,890</span>
+                <span class="stat"><span class="stat-icon">📋</span> 186 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.uupm.cc/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">3</div>
+                <div class="card-title"><a href="https://github.com/kalil0321/reverse-api-engineer">kalil0321 / reverse-api-engineer</a></div>
+            </div>
+            <div class="description">
+                Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Turn websites into APIs. Browse (or let an agent browse), and get a clean, typed client for the endpoints the site actually uses. 1. You give it a website and a goal ("fetch all Apple jobs"). 2. A browser visits the site, either driven by you or by an AI agent. 3. Network traffic is captured to a HAR file.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Then ask your agent for what you need, for example "get me a typed client for the job search on this careers page". The skill lives in skills/reverse-api-engineer. `bash reverse-api-engineer fetch all apple jobs from their careers page</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日爆发式增长；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 11,866</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,504 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,095</span>
+                <span class="stat"><span class="stat-icon">📋</span> 19 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于7小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://reverseapi.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">4</div>
+                <div class="card-title"><a href="https://github.com/pingdotgg/t3code">pingdotgg / t3code</a></div>
+            </div>
+            <div class="description">
+                The best way to control Claude Code, Codex and more from any computer or phone
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Download · iOS · Android · Web ·
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Fast. Performance is a feature here. We measure it, and we treat a dropped frame as a bug. Open. Source code is MIT licensed. If you don't like something, fork it under your own branding (see Trademarks and forks). Download T3 Code for macOS, Windows, or Linux. You can also use a package manager: If…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日爆发式增长；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">agent-orchestration</span><span class="topic-badge">agents</span><span class="topic-badge">ai</span><span class="topic-badge">chatgpt</span><span class="topic-badge">claude</span><span class="topic-badge">claude-code</span><span class="topic-badge">code</span><span class="topic-badge">vibe-coding</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 112,545</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,281 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 18,534</span>
+                <span class="stat"><span class="stat-icon">📋</span> 2807 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://t3.codes" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">5</div>
+                <div class="card-title"><a href="https://github.com/google-gemini/demolab">google-gemini / demolab</a></div>
+            </div>
+            <div class="description">
+                Skills, prompts, and scripts used to build and reproduce Gemini model demos
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：A library of creative, frontend, and experimental agent skills from the Gemini team. Skills are a lightweight, open technique for giving your coding agent reusable craft, design direction, and workflow guidance right when a task needs them - without bloating every prompt.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">A library of creative, frontend, and experimental agent skills from the Gemini team. Skills are a lightweight, open technique for giving your coding agent reusable craft, design direction, and workflow guidance right</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日增长强劲；近期新项目；活跃维护中</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 10,338</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +870 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 642</span>
+                <span class="stat"><span class="stat-icon">📋</span> 12 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1天前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">6</div>
+                <div class="card-title"><a href="https://github.com/alibaba/open-code-review">alibaba / open-code-review</a></div>
+            </div>
+            <div class="description">
+                Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI &amp; Anthropic compatible.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：English | 简体中文 | 日本語 | 한국어 | Русский | Türkçe | Français | Tiếng Việt | Bahasa Indonesia | Português (Brasil) Open Code Review is an AI-powered code review CLI tool. It originated as Alibaba Group's internal official AI code review assistant — over the past two years, it has served tens of thousands of developers and identified millions of code defects. After thorough validation at massive scale, 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">It reads Git diffs, sends changed files to a configurable LLM via an agent with tool-use capabilities, and generates structured review comments with line-level precision. The agent can read full file contents, search the codebase, inspect other changed files for context, and produce deep reviews — n…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent</span><span class="topic-badge">agent-skills</span><span class="topic-badge">code-review</span><span class="topic-badge">code-review-assistant</span><span class="topic-badge">harness</span><span class="topic-badge">repository-level-context</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 61,368</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +469 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 4,750</span>
+                <span class="stat"><span class="stat-icon">📋</span> 338 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于15小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://open-codereview.ai" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">7</div>
+                <div class="card-title"><a href="https://github.com/thesysdev/openui">thesysdev / openui</a></div>
+            </div>
+            <div class="description">
+                The Open Standard for Generative UI
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：src="./assets/burn-the-chat-strip.png" alt="Burn The Chat. Join the OpenUI Buildathon." width="100%" src="./assets/banner.png"
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Core capabilities: OpenUI Lang - A compact language for structured UI generation designed for streaming output. Built-in component libraries - Charts, forms, tables, layouts, and more, ready to use or extend. Prompt generation from your component library - Generate model instructions directly from t…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ag-ui</span><span class="topic-badge">agent</span><span class="topic-badge">agents</span><span class="topic-badge">ai</span><span class="topic-badge">generative-ui</span><span class="topic-badge">javascript</span><span class="topic-badge">langchain</span><span class="topic-badge">llm</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 26,209</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +354 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,722</span>
+                <span class="stat"><span class="stat-icon">📋</span> 309 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于19小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://www.openui.com" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">8</div>
+                <div class="card-title"><a href="https://github.com/armanlife/arman-vpn-client">armanlife / arman-vpn-client</a></div>
+            </div>
+            <div class="description">
+                Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：🇺🇸 English  /  🇨🇳 简体中文  /  🇷🇺 Русский  /  🇮🇷 فارسی Arman VPN is a free, open-source VPN that works with a Firefox Account. It carries your internet traffic through Mozilla's servers, on Fastly's infrastructure, over secure HTTP/1.1, HTTP/2, and HTTP/3 tunnels. For Android, Windows, macOS, and Linux; completely free, with no ads. ✈️ Cross-platform: Android, Windows, macOS, and Linux
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The Linux core (the proxy and the web panel) is also a container image. A release tag vX.Y.Z, the same tag as the downloads above, publishes ghcr.io//:, plus the v form, the major and minor, and latest. The owner and repository are the GitHub repository that runs the workflow. The example uses the u…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；近期新项目；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">android-vpn</span><span class="topic-badge">fastly</span><span class="topic-badge">firefox-vpn</span><span class="topic-badge">free-to-use</span><span class="topic-badge">masque</span><span class="topic-badge">unofficial</span><span class="topic-badge">vpn</span><span class="topic-badge">vpn-client</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 2,600</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +340 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 166</span>
+                <span class="stat"><span class="stat-icon">📋</span> 28 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于3天前</span><span class="stat"><span class="stat-icon">📄</span> GPL-3.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://t.me/ArmanVPNClient" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">9</div>
+                <div class="card-title"><a href="https://github.com/pydantic/monty">pydantic / monty</a></div>
+            </div>
+            <div class="description">
+                A secure Python sandbox, written in Rust, for code written by AI.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：______________________________________________________________________ Monty avoids the latency, complexity and cost of a container based sandbox for running LLM generated code. It comes in two forms: OSS Monty, the MIT licensed Python 3.15 sandbox you install as a package, and Agent Sandboxes, the same sandbox hosted in Pydantic Logfire.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">A new OSS Monty sandbox takes under 1ms from a running pool (Agent Sandboxes: about 20ms, over the network) compared to around 1500ms for a sandbox service. Filesystem, environment variables and network do not exist inside the sandbox: it reaches the host only through the functions and mounts you pa…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">python</span><span class="topic-badge">rust</span><span class="topic-badge">sandbox</span><span class="topic-badge">sandboxing</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 10,306</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +294 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 613</span>
+                <span class="stat"><span class="stat-icon">📋</span> 338 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于21小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://pydantic.dev/docs/monty/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">10</div>
+                <div class="card-title"><a href="https://github.com/Gamer92000/echo-dot-assist">Gamer92000 / echo-dot-assist</a></div>
+            </div>
+            <div class="description">
+                Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Turn an old Amazon Echo into a Home Assistant voice satellite that never talks to Amazon. The Echo keeps what it is good at: Amazon's microphone processing and wake word engine, so it still hears you across the room and over its own music. Only Alexa goes. In its place runs hassmic, a small daemon that Home Assistant finds as an ESPHome device, with no YAML and no add-on.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Home Assistant): every setting with what it does, the features to switch on and the entities each adds, your Echos side by side to copy settings and wake words between them, the log. A press of the action button lets your browser in. More. A supported Echo, and a USB way into it (its page says what:…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">assist</span><span class="topic-badge">echo-dot</span><span class="topic-badge">esphome-api</span><span class="topic-badge">home-assistant</span><span class="topic-badge">music-assistant</span><span class="topic-badge">sendspin</span><span class="topic-badge">voice-assistant</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#555555"></span>C</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 3,848</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +281 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 348</span>
+                <span class="stat"><span class="stat-icon">📋</span> 137 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于6小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">11</div>
+                <div class="card-title"><a href="https://github.com/BerriAI/litellm">BerriAI / litellm</a></div>
+            </div>
+            <div class="description">
+                The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：🚅 LiteLLM LiteLLM is an open source AI Gateway that gives you a single, unified interface to call 100+ LLM providers — OpenAI, Anthropic, Gemini, Bedrock, Azure, and more — using the OpenAI format. Use it as a Python SDK for direct library integration, or deploy the AI Gateway (Proxy Server) as a centralized service for your team or organization. Jump to LiteLLM Proxy (LLM Gateway) Docs
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">🚅 LiteLLM LiteLLM is an open source AI Gateway that gives you a single, unified interface to call 100+ LLM providers — OpenAI, Anthropic, Gemini, Bedrock, Azure, and more — using the OpenAI format. Use it as a Python SDK for direct library integration, or deploy the AI Gateway (Proxy Server) as a ce…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai-gateway</span><span class="topic-badge">anthropic</span><span class="topic-badge">azure-openai</span><span class="topic-badge">bedrock</span><span class="topic-badge">gateway</span><span class="topic-badge">langchain</span><span class="topic-badge">litellm</span><span class="topic-badge">llm</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 66,108</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +271 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 14,429</span>
+                <span class="stat"><span class="stat-icon">📋</span> 6489 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://docs.litellm.ai/docs/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">12</div>
+                <div class="card-title"><a href="https://github.com/0x0funky/agent-sprite-forge">0x0funky / agent-sprite-forge</a></div>
+            </div>
+            <div class="description">
+                Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Languages: English | 繁體中文 | 简体中文 | 日本語 | 한국어 For Claude Code, Codex, Grok and Antigravity. Quickstart · Playable games ·
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">It can also do the whole job itself. With the skills installed and one request, Antigravity CLI planned, painted, cut out and checked a stone lantern on its own (18x48 pixels, 15 colours, hard edges) in about seven minutes, at the first try. That was one small thing on one Windows PC; its video stil…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent-skills</span><span class="topic-badge">antigravity</span><span class="topic-badge">claude-code</span><span class="topic-badge">codex</span><span class="topic-badge">gemini</span><span class="topic-badge">grok</span><span class="topic-badge">grok-build</span><span class="topic-badge">pixel-art</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 7,550</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +142 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 745</span>
+                <span class="stat"><span class="stat-icon">📋</span> 17 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于5小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">13</div>
+                <div class="card-title"><a href="https://github.com/ccch1mneyyy/dsh-TUI">ccch1mneyyy / dsh-TUI</a></div>
+            </div>
+            <div class="description">
+                DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Windows one-click installer (x64): download dsh-tui-setup-win-x64.exe from Releases — per-user, no admin, fully offline, with Node and DSH bundled. CLI install (Node ^24.22.3 || &gt;=26.13.1 for current DSH, pnpm ≥10): npm install -g @deepseek-ai/dsh @deepseek-harness-tui/dsh-tui dsh-tui   # or short alias: dst
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">ACP agents also use the shared UI: acp-agy, acp-opencode, acp-gemini, acp-qwen, and acp-pi. Install the corresponding CLI first, then choose it with /kernel or dsh-tui --backend . Available features depend on the agent's advertised capabilities; Pi uses the community pi-acp bridge. See ACP architect…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">claude-code</span><span class="topic-badge">coding-agent</span><span class="topic-badge">deepseek</span><span class="topic-badge">deepseek-harness</span><span class="topic-badge">dsh-plugin</span><span class="topic-badge">ink</span><span class="topic-badge">react</span><span class="topic-badge">terminal</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 9,739</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +83 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 478</span>
+                <span class="stat"><span class="stat-icon">📋</span> 111 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://tui.chimneys.ai/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">14</div>
+                <div class="card-title"><a href="https://github.com/mlflow/mlflow">mlflow / mlflow</a></div>
+            </div>
+            <div class="description">
+                The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：MLflow is the largest open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data. With over 60 million monthly downloads, thousands of organizations rely on MLflow each day to ship AI to production with confidence.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">MLflow's comprehensive feature set for agents and LLM applications includes production-grade observability, evaluation, prompt management, prompt optimization and an AI Gateway for managing costs and model access. Learn more at MLflow for LLMs and Agents. alt="follow on X(Twitter)" MLflow can be use…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agentops</span><span class="topic-badge">agents</span><span class="topic-badge">ai</span><span class="topic-badge">ai-governance</span><span class="topic-badge">apache-spark</span><span class="topic-badge">evaluation</span><span class="topic-badge">langchain</span><span class="topic-badge">llm-evaluation</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 30,400</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +69 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 6,853</span>
+                <span class="stat"><span class="stat-icon">📋</span> 1300 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于4小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://mlflow.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            数据来源：<a href="https://github.com/trending">GitHub Trending</a> · 每日 09:00（北京时间）自动生成
+        </div>
+    </div>
+</body>
+</html>
