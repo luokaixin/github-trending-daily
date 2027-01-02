@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub 趋势项目日报 - 2027-01-02</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f6f8fa; color: #1f2328; line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, #6e40c9 0%, #2563eb 100%);
+            color: white; padding: 48px 20px 40px; text-align: center;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        .header h1 a { color: white; text-decoration: none; }
+        .header .meta { font-size: 14px; opacity: 0.9; }
+        .container { max-width: 960px; margin: -20px auto 0; padding: 0 16px 48px; position: relative; }
+        .summary {
+            background: white; border-radius: 12px; padding: 24px; margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex; gap: 16px; justify-content: space-around; flex-wrap: wrap;
+        }
+        .summary-item { text-align: center; min-width: 100px; }
+        .summary-item .value { font-size: 28px; font-weight: 700; color: #6e40c9; }
+        .summary-item .label { font-size: 12px; color: #848d97; margin-top: 4px; }
+        .card {
+            background: white; border-radius: 12px; padding: 20px 24px; margin-bottom: 14px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            border: 1px solid #e9ecef;
+        }
+        .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+        .rank {
+            font-size: 13px; color: #848d97; font-weight: 700;
+            background: #f6f8fa; border-radius: 8px; min-width: 28px; height: 28px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .rank.top3 { background: linear-gradient(135deg, #6e40c9, #2563eb); color: white; }
+        .card-title { font-size: 17px; font-weight: 600; }
+        .card-title a { color: #0969da; text-decoration: none; }
+        .card-title a:hover { text-decoration: underline; }
+        .description { color: #59636e; font-size: 14px; margin-bottom: 8px; padding-left: 40px; }
+        .readme-summary {
+            background: #f6f8fa; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #59636e;
+            border-left: 3px solid #d0d7de; line-height: 1.7;
+        }
+        .readme-summary .label { font-weight: 600; color: #656d76; }
+        .scenarios {
+            background: #fff8e1; border-radius: 8px; padding: 10px 14px;
+            margin: 6px 0 6px 40px; font-size: 13px; color: #5d4037;
+            border-left: 3px solid #ffa000; line-height: 1.8;
+        }
+        .scenarios .label { font-weight: 600; color: #e65100; display: block; margin-bottom: 4px; }
+        .scenarios .scenario-item { display: block; padding-left: 8px; }
+        .recommendation {
+            margin: 6px 0 8px 40px; font-size: 13px; color: #1a7f37; font-weight: 500;
+        }
+        .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px 40px; }
+        .topic-badge {
+            background: #ddf4ff; color: #0969da; padding: 2px 10px;
+            border-radius: 20px; font-size: 11px; font-weight: 500;
+        }
+        .card-footer {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            font-size: 12px; color: #59636e; padding-left: 40px;
+        }
+        .lang-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 3px 10px; border-radius: 20px; font-size: 11px;
+            font-weight: 500; background: #f6f8fa;
+        }
+        .lang-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .stat { display: inline-flex; align-items: center; gap: 3px; }
+        .stat-icon { font-size: 13px; }
+        .stars-today { color: #1a7f37; font-weight: 600; }
+        .footer-note { text-align: center; color: #848d97; font-size: 12px; margin-top: 32px; }
+        .footer-note a { color: #0969da; text-decoration: none; }
+        .report-list { list-style: none; }
+        .report-item {
+            background: white; border-radius: 12px; padding: 16px 24px; margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06); border: 1px solid #e9ecef;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .report-item:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.10); transform: translateY(-2px); }
+        .report-item a { color: #0969da; text-decoration: none; font-size: 16px; font-weight: 600; }
+        .report-item a:hover { text-decoration: underline; }
+        .report-item .date { color: #848d97; font-size: 13px; margin-top: 4px; }
+        @media (max-width: 600px) {
+            .card-footer { gap: 10px; } .summary { gap: 12px; }
+            .summary-item .value { font-size: 22px; }
+            .description, .readme-summary, .scenarios, .recommendation, .topics, .card-footer { padding-left: 0; margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><a href="../index.html">🔥 GitHub 趋势项目日报</a></h1>
+        <div class="meta">2027-01-02 · 共 15 个项目</div>
+    </div>
+    <div class="container">
+        <div class="summary">
+            <div class="summary-item">
+                <div class="value">15</div>
+                <div class="label">趋势项目</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">6</div>
+                <div class="label">编程语言</div>
+            </div>
+            <div class="summary-item">
+                <div class="value">6,766</div>
+                <div class="label">今日新增 Star 总数</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">1</div>
+                <div class="card-title"><a href="https://github.com/physicsdolphin/nv-uefi-unlocker">physicsdolphin / nv-uefi-unlocker</a></div>
+            </div>
+            <div class="description">
+                UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -&gt; FWSEC/WPR2 -&gt; signed Booter -&gt; general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 &amp; GTX 16 Series.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：中文 | English | Türkçe | Русский 被阉割核心单元的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。 新用户走 Wiki 导航 进来：安装、按型号查卡（GPU-Lookup）、排障与术语都在那。 请把 Agent 部署指南 交给你的 Agent，或直接复制下面这句话：
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">中文 | English | Türkçe | Русский 被阉割核心单元的 GeForce 正以半速跑 AI——这个工具在驱动加载前把它修复。 新用户走 Wiki 导航 进来：安装、按型号查卡（GPU-Lookup）、排障与术语都在那。</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日爆发式增长；近期新项目；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ad10x</span><span class="topic-badge">ada</span><span class="topic-badge">ampere</span><span class="topic-badge">ga10x</span><span class="topic-badge">gpc</span><span class="topic-badge">gpu-unlock</span><span class="topic-badge">linux</span><span class="topic-badge">nv-uefi-unlocker</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 10,038</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,564 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 667</span>
+                <span class="stat"><span class="stat-icon">📋</span> 100 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> GPL-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://physicsdolphin.github.io/nv-uefi-unlocker/tools/tflops-ceiling.html" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">2</div>
+                <div class="card-title"><a href="https://github.com/mattpocock/skills">mattpocock / skills</a></div>
+            </div>
+            <div class="description">
+                Skills for Real Engineers. Straight from my .agents directory.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：My agent skills that I use every day to do real engineering - not vibe coding. Developing real applications is hard. Approaches like GSD, BMAD, and Spec-Kit try to help by owning the process. But while doing so, they take away your control and make bugs in the process hard to resolve. These skills are designed to be small, easy to adapt, and composable. They work with any model. They're based on d
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">The Problem. The most common failure mode in software development is misalignment. You think the dev knows what you want. Then you see what they've built - and you realize it didn't understand you at all. This is just the same in the AI age. There is a communication gap between you and the agent. Th…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日爆发式增长；本周有更新；社区贡献活跃</div>
+
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#89e051"></span>Shell</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 365,236</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +1,051 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 30,873</span>
+                <span class="stat"><span class="stat-icon">📋</span> 241 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于4天前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://aihero.dev/skills" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank top3">3</div>
+                <div class="card-title"><a href="https://github.com/firecrawl/firecrawl">firecrawl / firecrawl</a></div>
+            </div>
+            <div class="description">
+                Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：src="https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png" height="200" Knowledge infrastructure to make your agents smarter. Firecrawl connects your agents to the web, and to Alexandria, our library of everything else. On the web, your agent can search, read any page and act on it. In Alexandria, it calls data providers for company filings, court records, research pap
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">src="https://raw.githubusercontent.com/firecrawl/firecrawl/main/img/firecrawl_logo.png" height="200" Knowledge infrastructure to make your agents smarter.</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：社区庞大（10万+ Star）；今日增长强劲；活跃维护中；社区贡献活跃</div>
+            <div class="topics"><span class="topic-badge">ai</span><span class="topic-badge">ai-agents</span><span class="topic-badge">ai-crawler</span><span class="topic-badge">ai-scraping</span><span class="topic-badge">ai-search</span><span class="topic-badge">crawler</span><span class="topic-badge">data-extraction</span><span class="topic-badge">html-to-markdown</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 228,628</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +909 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 11,935</span>
+                <span class="stat"><span class="stat-icon">📋</span> 1361 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> AGPL-3.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://firecrawl.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">4</div>
+                <div class="card-title"><a href="https://github.com/soxoj/maigret">soxoj / maigret</a></div>
+            </div>
+            <div class="description">
+                🕵️‍♂️ Collect a dossier on a person by username from 30K websites
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：📖 Documentation Maigret collects a dossier on a person by username only, checking for accounts on a huge number of sites and gathering all the available information from web pages. No API keys required. AI profiling (demo). Special Offer: Try it free — Plans from $0.65/GB. Use code RAPID10 for 10% off. Swiftproxy provides 90M+ clean residential IPs across 220+ locations, with rotating and static p
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Main features Installation Usage Contributing Usage Contributing Commercial Use About About Ensure you have Python 3.10 or higher. `bash pip install maigret Embeddable in Python projects — import maigret and run searches programmatically (see library usage). Extracts all available information about …</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；今日增长强劲；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">cli</span><span class="topic-badge">cybersecurity</span><span class="topic-badge">identification</span><span class="topic-badge">information-gathering</span><span class="topic-badge">infosec</span><span class="topic-badge">investigation</span><span class="topic-badge">open-source</span><span class="topic-badge">osint</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 43,957</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +684 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 3,639</span>
+                <span class="stat"><span class="stat-icon">📋</span> 82 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于14小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://maigret.app/gh" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">5</div>
+                <div class="card-title"><a href="https://github.com/KeygraphHQ/shannon">KeygraphHQ / shannon</a></div>
+            </div>
+            <div class="description">
+                Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：[!NOTE] Git worktrees, run limits and OpenAI cyber access checks: scan a worktree directly, tune scans for slow model endpoints, and catch missing OpenAI access before a scan starts. It analyzes your source code, identifies attack paths, and executes real exploits to prove vulnerabilities before they reach production. No exploit, no report. This repository is Shannon: the full open-source agent, r
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Why Shannon Exists Why "Shannon"? Not a replacement for human pentesters Shannon in Action Why "Shannon"? Not a replacement for human pentesters Shannon in Action Quick Start Key Capabilities CI/CD Integrations GitHub Actions Editions About Keygraph Community and Support Common Questions Can I self-…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ai-penetration-testing</span><span class="topic-badge">ai-security</span><span class="topic-badge">api-security</span><span class="topic-badge">appsec</span><span class="topic-badge">ci-cd</span><span class="topic-badge">cybersecurity</span><span class="topic-badge">devsecops</span><span class="topic-badge">ethical-hacking</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 56,578</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +444 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 6,660</span>
+                <span class="stat"><span class="stat-icon">📋</span> 33 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2天前</span><span class="stat"><span class="stat-icon">📄</span> AGPL-3.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://keygraph.io/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">6</div>
+                <div class="card-title"><a href="https://github.com/DavidHDev/react-bits">DavidHDev / react-bits</a></div>
+            </div>
+            <div class="description">
+                The largest open-source library of animated, interactive, and customizable React &amp; Next.js components for building standout web products and experiences. Built for humans and AI agents.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Documentation · Installation · MCP · Tools ·
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">"Everything about this is next level." — @shadcn "Paid once, and he keeps shipping updates. Easiest value I've gotten from any tool." — @juandadotdev Choose annual access or pay once for lifetime updates. You can edit the source and keep using the code in your projects either way. Try the free Portf…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">3d</span><span class="topic-badge">animations</span><span class="topic-badge">component-library</span><span class="topic-badge">components</span><span class="topic-badge">components-library</span><span class="topic-badge">components-react</span><span class="topic-badge">css-animations</span><span class="topic-badge">javascript</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 56,951</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +397 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,970</span>
+                <span class="stat"><span class="stat-icon">📋</span> 10 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于23小时前</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://reactbits.dev" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">7</div>
+                <div class="card-title"><a href="https://github.com/OpenBMB/MiniCPM-o">OpenBMB / MiniCPM-o</a></div>
+            </div>
+            <div class="description">
+                See, listen, and speak while thinking and acting.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Blog  ·  Try It Live  ·  API  ·  SKILL  · 
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">🏆 Open-source full-duplex omni-modal SOTA: MiniCPM-o 5.5 achieves SOTA among sub-100B omni-modal models. It scores 76.6 on Omni-StreamingEval, 86.4 on FDB v1.5, and 60.0 on FDB v3, surpassing Doubao-Seed-Realtime-1.0 (61.5), GPT-Live-1 (80.1), and Gemini 4 Live (59.0). It also delivers the strongest…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">minicpm</span><span class="topic-badge">minicpm-o</span><span class="topic-badge">minicpm-v</span><span class="topic-badge">multi-modal</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 28,445</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +362 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,235</span>
+                <span class="stat"><span class="stat-icon">📋</span> 87 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于2天前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">8</div>
+                <div class="card-title"><a href="https://github.com/hatchet-dev/hatchet">hatchet-dev / hatchet</a></div>
+            </div>
+            <div class="description">
+                🪓 An orchestration engine for background tasks, AI agents, and durable workflows
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Hatchet is a platform for orchestrating background tasks, AI agents, and durable workflows at scale. It supports applications written in Python, TypeScript, Go and Ruby, and can be used as a service through Hatchet Cloud or self-hosting. Hatchet provides a full platform for queuing, automatic retries, durability, real-time monitoring, alerting, and logging. The fastest way to get started with Hatc
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">You can use Hatchet for running background tasks, AI agents, or other types of long-running workflows. It is designed to be a feature-complete solution for systems where correctness, reliability, horizontal scalability, and observability are essential. From a technical perspective, it differs from o…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">concurrency</span><span class="topic-badge">dag</span><span class="topic-badge">distributed</span><span class="topic-badge">distributed-systems</span><span class="topic-badge">durable-execution</span><span class="topic-badge">event-driven</span><span class="topic-badge">fastapi</span><span class="topic-badge">golang</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 9,230</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +309 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 626</span>
+                <span class="stat"><span class="stat-icon">📋</span> 62 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于7小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://hatchet.run" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">9</div>
+                <div class="card-title"><a href="https://github.com/unslothai/unsloth">unslothai / unsloth</a></div>
+            </div>
+            <div class="description">
+                Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Unsloth is the first desktop app to run and train models. Features • Quickstart • Notebooks •
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Features • Quickstart • Notebooks • Download the native Unsloth Desktop app for your operating system: export UNSLOTH_STUDIO_PROXY_HOSTS=studio.example.com            # Linux: start Unsloth Desktop from this shell launchctl setenv UNSLOTH_STUDIO_PROXY_HOSTS studio.example.com  # macOS launchctl sete…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent</span><span class="topic-badge">ai</span><span class="topic-badge">chatgpt</span><span class="topic-badge">deepseek</span><span class="topic-badge">fine-tuning</span><span class="topic-badge">gemma</span><span class="topic-badge">image-generation</span><span class="topic-badge">llama</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 86,707</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +200 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 8,140</span>
+                <span class="stat"><span class="stat-icon">📋</span> 1212 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://unsloth.ai" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">10</div>
+                <div class="card-title"><a href="https://github.com/huggingface/speech-to-speech">huggingface / speech-to-speech</a></div>
+            </div>
+            <div class="description">
+                Build voice agents with open-source models
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：A low-latency voice agent built from open models that runs entirely on your computer. One command starts a conversation: no API key, no cloud service. The default pipeline is Silero VAD → Parakeet TDT → Qwen3.5-4B → Qwen3-TTS, and every stage is swappable. The server speaks the OpenAI Realtime protocol over WebSocket and WebRTC, so apps built for OpenAI's Realtime API can point at your own machine
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">the optional Open WebUI local example, for saved text/voice chat with typed context updates during a call any client using the core OpenAI Realtime events; the OpenAI Agents SDK is tested over both transports (see Realtime API) LiveKit Agents, as the agent's realtime model * How it works</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；本周有更新</div>
+            <div class="topics"><span class="topic-badge">ai</span><span class="topic-badge">assistant</span><span class="topic-badge">language-model</span><span class="topic-badge">machine-learning</span><span class="topic-badge">python</span><span class="topic-badge">speech</span><span class="topic-badge">speech-synthesis</span><span class="topic-badge">speech-to-text</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 14,894</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +195 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 1,821</span>
+                <span class="stat"><span class="stat-icon">📋</span> 137 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于6天前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">11</div>
+                <div class="card-title"><a href="https://github.com/NVIDIA/SkillEvaluator">NVIDIA / SkillEvaluator</a></div>
+            </div>
+            <div class="description">
+                Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：📺 Livestream: Ask the Experts: Evaluating Agent Skills SkillEvaluator checks AI agent skills and plugins, and measures a skill's effect on task results: start with quality checks, then compare runs with and without a skill. The CI template
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Also: template reference and report examples. Each tier is independent. Use the all-tier installation for all three: Prepare scanners for your installed release; Semgrep is optional. -no-llm does not remove scanner requirements; a scanner that cannot run is</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">agent-evaluation</span><span class="topic-badge">agent-plugins</span><span class="topic-badge">agent-security</span><span class="topic-badge">agent-skills</span><span class="topic-badge">agentic-ai</span><span class="topic-badge">ai-agents</span><span class="topic-badge">benchmark</span><span class="topic-badge">ci-templates</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#3572A5"></span>Python</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 6,061</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +177 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 531</span>
+                <span class="stat"><span class="stat-icon">📋</span> 42 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于1小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://docs.nvidia.com/skills/skillevaluator/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">12</div>
+                <div class="card-title"><a href="https://github.com/LadybirdBrowser/ladybird">LadybirdBrowser / ladybird</a></div>
+            </div>
+            <div class="description">
+                Truly independent web browser
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Ladybird is a truly independent web browser, using a novel engine based on web standards. [!IMPORTANT] Ladybird is alpha software, so some websites won’t work, and it will crash sometimes. When that happens, tell us! You can report a broken site from inside the browser.
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Ladybird is a truly independent web browser, using a novel engine based on web standards. [!IMPORTANT] Ladybird is alpha software, so some websites won’t work, and it will crash sometimes.</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：高人气项目（5万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">browser</span><span class="topic-badge">browser-engine</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 73,715</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +161 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 3,566</span>
+                <span class="stat"><span class="stat-icon">📋</span> 986 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> BSD-2-Clause</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://ladybird.org" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">13</div>
+                <div class="card-title"><a href="https://github.com/google/osv-scanner">google / osv-scanner</a></div>
+            </div>
+            <div class="description">
+                Vulnerability scanner written in Go which uses the data provided byhttps://osv.dev
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Use OSV-Scanner to find existing vulnerabilities affecting your project's dependencies. OSV-Scanner provides an officially supported frontend to the OSV database and CLI interface to OSV-Scalibr that connects a project’s list of dependencies with the vulnerabilities that affect them. OSV-Scanner supports a wide range of project types, package managers and features, including but not limited to: La
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">OSV-Scanner supports a wide range of project types, package managers and features, including but not limited to: Languages: C/C++, Dart, Elixir, Go, Java, Javascript, PHP, Python, R, Ruby, Rust. Package Managers: npm, pip, yarn, maven, go modules, cargo, gem, composer, nuget and others. Operating Sy…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">osv</span><span class="topic-badge">osv-scanner</span><span class="topic-badge">osv-schema</span><span class="topic-badge">scanner</span><span class="topic-badge">security-audit</span><span class="topic-badge">security-tools</span><span class="topic-badge">vulnerability-scanner</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 12,742</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +144 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 984</span>
+                <span class="stat"><span class="stat-icon">📋</span> 123 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于10小时前</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://google.github.io/osv-scanner/" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">14</div>
+                <div class="card-title"><a href="https://github.com/t8y2/motty">t8y2 / motty</a></div>
+            </div>
+            <div class="description">
+                SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：Motty is a desktop SSH client. The terminal, the SFTP panel, port forwards, remote desktops and an AI assistant share one window, so a session does not need a second app for files or a browser tab for a screen. A browser build also runs from a Docker image, for a NAS, a headless server or any machine where you
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Honest about limits: docs/remote-desktop.md lists what the VNC and RDP implementations do not do, and the release notes say which platforms were tested on real hardware. No analytics. By default, the desktop app checks Settings &gt; About. Download the package for your platform from the releases page: …</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：稳步增长中（千级 Star）；近期新项目；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">ai-assistant</span><span class="topic-badge">docker</span><span class="topic-badge">golang</span><span class="topic-badge">homelab</span><span class="topic-badge">nas</span><span class="topic-badge">native</span><span class="topic-badge">port-forwarding</span><span class="topic-badge">rdp</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#00ADD8"></span>Go</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 7,099</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +124 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 643</span>
+                <span class="stat"><span class="stat-icon">📋</span> 693 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于刚刚</span><span class="stat"><span class="stat-icon">📄</span> Apache-2.0</span><span class="stat"><span class="stat-icon">🏠</span> <a href="https://motty.page" style="color:#0969da;text-decoration:none;">主页</a></span>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-top">
+                <div class="rank">15</div>
+                <div class="card-title"><a href="https://github.com/AlexsJones/llmfit">AlexsJones / llmfit</a></div>
+            </div>
+            <div class="description">
+                Hundreds of models &amp; providers. One command to find what runs on your hardware.
+            </div>
+            <div class="readme-summary">
+                <span class="label">📖 项目简介</span>：English · 日本語 · Find out which open-source Large Language Models (LLMs) your hardware can comfortably run. llmfit inspects your CPU, system RAM, GPU(s), VRAM, and accelerator configuration to recommend models across popular quantizations. 🖧 New: cluster mode — plan what your GPU cluster serves, before you launch it. Point llmfit at a Kubernetes cluster (llmfit cluster init --kubernetes), a Ray das
+            </div>
+            <div class="scenarios">
+                <span class="label">🎯 核心解决的问题场景</span>
+                <span class="scenario-item">Interactive TUI &amp; Web Dashboard: Choose between a lightweight, zero-dependency terminal interface or a feature-rich web dashboard. REST API Endpoint: Exposes standard HTTP JSON endpoints (/api/v1/system, /api/v1/models) for integration into orchestrators, dashboards, and automated deployment pipelin…</span>
+            </div>
+            <div class="recommendation">💡 推荐理由：热门项目（1万+ Star）；活跃维护中</div>
+            <div class="topics"><span class="topic-badge">gguf</span><span class="topic-badge">llm</span><span class="topic-badge">localai</span><span class="topic-badge">mlx</span><span class="topic-badge">skill</span><span class="topic-badge">unsloth</span></div>
+            <div class="card-footer">
+                <span class="lang-badge"><span class="lang-dot" style="background:#dea584"></span>Rust</span>
+                <span class="stat"><span class="stat-icon">⭐</span> 42,583</span>
+                <span class="stat stars-today"><span class="stat-icon">📈</span> +45 今日</span>
+                <span class="stat"><span class="stat-icon">🍴</span> 2,816</span>
+                <span class="stat"><span class="stat-icon">📋</span> 97 issues</span><span class="stat"><span class="stat-icon">📅</span> 更新于23小时前</span><span class="stat"><span class="stat-icon">📄</span> MIT</span>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            数据来源：<a href="https://github.com/trending">GitHub Trending</a> · 每日 09:00（北京时间）自动生成
+        </div>
+    </div>
+</body>
+</html>
